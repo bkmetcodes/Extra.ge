@@ -1,4 +1,4 @@
-rootProject.name = "Extrage"
+rootProject.name = "Extra.ge"
 
 pluginManagement {
     repositories {

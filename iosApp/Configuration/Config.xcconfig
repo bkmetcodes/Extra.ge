@@ -1,6 +1,7 @@
 TEAM_ID=
 
 PRODUCT_NAME=Extrage
+INFOPLIST_KEY_CFBundleDisplayName=Extra.ge
 PRODUCT_BUNDLE_IDENTIFIER=beka.codes.extra.Extrage$(TEAM_ID)
 
 CURRENT_PROJECT_VERSION=1

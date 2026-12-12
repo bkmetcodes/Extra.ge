@@ -16,8 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
 
-import extrage.shared.generated.resources.Res
-import extrage.shared.generated.resources.compose_multiplatform
+import extra.ge.shared.generated.resources.Res
+import extra.ge.shared.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
