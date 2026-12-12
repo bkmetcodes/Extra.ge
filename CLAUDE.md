@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Kotlin Multiplatform + Compose Multiplatform app ("Extrage") targeting Android and iOS. The UI is written once in Compose in `shared/` and hosted by thin platform shells. It is currently close to the KMP wizard template.
+Kotlin Multiplatform + Compose Multiplatform app ("Extra.ge"; Gradle root project `Extra.ge`) targeting Android and iOS. The UI is written once in Compose in `shared/` and hosted by thin platform shells. It is currently close to the KMP wizard template.
 
 ## Commands
 
@@ -23,7 +23,7 @@ There is no lint/format tooling configured.
   - `commonMain`: all UI (`App()` composable) and business logic. Platform-specific behavior goes through `expect`/`actual` (see `Platform.kt` with `Platform.android.kt` / `Platform.ios.kt`).
   - `iosMain/MainViewController.kt`: exposes `MainViewController()`, which wraps `App()` in a `ComposeUIViewController`.
   - Tests: `commonTest` (shared, runs on every target), `androidHostTest` (JVM host tests, Android resources included), `iosTest`. An `androidDeviceTest` source set is set up for instrumented tests.
-  - Compose resources live in `shared/src/commonMain/composeResources/`. The generated accessor is `extrage.shared.generated.resources.Res` (derived from the project name), not the `beka.codes.extra` package.
+  - Compose resources live in `shared/src/commonMain/composeResources/`. The generated accessor is `extra.ge.shared.generated.resources.Res` (derived from the project name), not the `beka.codes.extra` package.
 - **`androidApp/`**: Android application module (`applicationId` `beka.codes.extra`). `MainActivity` just calls `setContent { App() }`.
 - **`iosApp/`**: Xcode project. `ContentView.swift` embeds `MainViewControllerKt.MainViewController()` via `UIViewControllerRepresentable`. Put SwiftUI-only code here.
 
