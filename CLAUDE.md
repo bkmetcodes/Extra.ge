@@ -6,6 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Kotlin Multiplatform + Compose Multiplatform app ("Extra.ge"; Gradle root project `Extra.ge`) targeting Android and iOS. The UI is written once in Compose in `shared/` and hosted by thin platform shells. It is currently close to the KMP wizard template.
 
+This is a KMP rewrite of the official Extra.ge Android app, built by Extra.ge's own Android developer. Extra.ge (https://extra.ge) is a large Georgian e-commerce marketplace. Its own products sit alongside third-party sellers ("extra market"). The website's mobile layout is the main UX reference.
+
+## Existing Android app (being ported)
+
+- REST backend made of several microservices. Endpoints are documented below as they get added; don't guess endpoints.
+- Stack: MVI, Hilt, Retrofit, Coil, Navigation 2. The KMP version should keep MVI and move to Navigation 3. Hilt and Retrofit are Android-only, so their multiplatform replacements are still to be chosen.
+
+## Product reference (from extra.ge mobile web)
+
+- **UI language:** Georgian. Prices are in GEL (`₾`), shown as the current price, an optional crossed-out old price and a red discount badge (`-28%`).
+- **Bottom navigation (6 tabs):** Home, Categories, a third tab (list-style icon), Wishlist, Cart, Profile.
+- **Top bar:** logo, a rounded search field (placeholder "მოძებნე რაც გაგიხარდება"), and a chat icon. Under it is a delivery address selector ("სად გსურს შენი ამანათის მიღება").
+- **Home feed:** a promo banner carousel, then many horizontal product rows grouped by category (bags, perfume, fridges…) or by brand (DJI, Dyson, LG, Bosch…). Each row has a header that links to a catalog page. Promo tiles appear in between.
+- **Other sections and URL paths:** `catalog/{slug}/{id}`, `product/{slug}/{productId}/{variantId}`, `seller/{slug}/{id}`, `brands`, `sellers`, `discount`, `wishlist`, `basket`, `become-seller`, pickup points (`static/gatanis-tsertili`).
+- **Styling:** purple brand color (about `#6B2CF5`), white background, rounded cards with light grey borders.
+
 ## Commands
 
 - Build Android debug APK: `./gradlew :androidApp:assembleDebug`
