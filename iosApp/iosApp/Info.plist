@@ -4,5 +4,10 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- Lets canOpenURL check whether Moitane is installed. TODO: the real scheme (ExternalApp.Moitane). -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>todo-moitane</string>
+	</array>
 </dict>
 </plist>

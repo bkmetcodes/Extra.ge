@@ -1,0 +1,48 @@
+<resources>
+    <!-- Bottom navigation -->
+    <string name="tab_home">მთავარი</string>
+    <string name="tab_categories">კატეგორიები</string>
+    <string name="tab_moitane">მოიტანე</string>
+    <string name="tab_wishlist">სურვილები</string>
+    <string name="tab_basket">კალათა</string>
+    <string name="tab_profile">პროფილი</string>
+
+    <!-- Top bar -->
+    <string name="search_placeholder">მოძებნე რაც გაგიხარდება</string>
+    <string name="delivery_address_prompt">სად გსურს შენი ამანათის მიღება</string>
+
+    <!-- Shared destinations -->
+    <string name="screen_product_details">პროდუქტი</string>
+    <string name="screen_merchant">გამყიდველი</string>
+    <string name="screen_results">შედეგები</string>
+
+    <!-- Auth -->
+    <string name="login">შესვლა</string>
+    <string name="logout">გასვლა</string>
+    <string name="phone_number">ტელეფონის ნომერი</string>
+    <string name="otp_title">SMS კოდი</string>
+    <string name="otp_sent_to">კოდი გაიგზავნა ნომერზე %1$s</string>
+    <string name="verify">დადასტურება</string>
+    <string name="login_required_wishlist">სურვილების სიის სანახავად გაიარე ავტორიზაცია</string>
+    <string name="login_required_basket">კალათის სანახავად გაიარე ავტორიზაცია</string>
+
+    <!-- Checkout -->
+    <string name="checkout">შეკვეთის გაფორმება</string>
+    <string name="delivery_method">მიწოდების მეთოდი</string>
+    <string name="place_order">შეკვეთის დადასტურება</string>
+    <string name="delivery_courier">კურიერით მიწოდება</string>
+    <string name="delivery_pickup_point">გატანის წერტილი</string>
+    <string name="delivery_not_selected">არ არის არჩეული</string>
+
+    <!-- Common -->
+    <string name="back">უკან</string>
+    <string name="close">დახურვა</string>
+    <string name="continue_action">გაგრძელება</string>
+
+    <!-- Skeleton demo actions (remove once the real screens exist) -->
+    <string name="demo_open_product">პროდუქტის გახსნა</string>
+    <string name="demo_open_merchant">გამყიდველის გახსნა</string>
+    <string name="demo_open_results">შედეგების გახსნა</string>
+    <string name="demo_open_checkout">შეკვეთის გაფორმება</string>
+    <string name="demo_logged_in">ავტორიზებული ხარ</string>
+</resources>
