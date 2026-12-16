@@ -29,6 +29,9 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Temporary screen body used by the app skeleton. Shows a title, a subtitle (such as the route
  * arguments) and a column of demo actions.
+ *
+ * With [scrollable] the content scrolls, so children can't fill the height. Pass `false` for content
+ * that should be centred on screen, such as a [GuestPrompt] or a loading indicator.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,6 +40,7 @@ fun PlaceholderScreen(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
+    scrollable: Boolean = true,
     actions: @Composable ColumnScope.() -> Unit = {},
 ) {
     Scaffold(
@@ -58,9 +62,9 @@ fun PlaceholderScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .verticalScroll(rememberScrollState())
+                .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp, if (scrollable) Alignment.Top else Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (subtitle != null) {

@@ -8,6 +8,8 @@ data class OtpState(
     val phone: String,
     val code: String = "",
     val isVerifying: Boolean = false,
+    /** The last verification failed; cleared when the user edits the code. */
+    val hasError: Boolean = false,
 ) : UiState {
     // TODO: real code length once the auth API is documented.
     val canVerify: Boolean get() = code.length >= 4 && !isVerifying

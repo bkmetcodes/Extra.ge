@@ -38,6 +38,7 @@
     <string name="back">უკან</string>
     <string name="close">დახურვა</string>
     <string name="continue_action">გაგრძელება</string>
+    <string name="error_generic">რაღაც შეცდომა მოხდა, სცადე თავიდან</string>
 
     <!-- Skeleton demo actions (remove once the real screens exist) -->
     <string name="demo_open_product">პროდუქტის გახსნა</string>

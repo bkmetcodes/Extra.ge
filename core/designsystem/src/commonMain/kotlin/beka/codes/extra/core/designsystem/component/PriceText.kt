@@ -15,14 +15,18 @@ import androidx.compose.ui.unit.dp
 import beka.codes.extra.core.designsystem.theme.ExtraColors
 import beka.codes.extra.core.designsystem.theme.ExtraTheme
 import androidx.compose.ui.tooling.preview.Preview
-import kotlin.math.roundToInt
 
-/** Current price, an optional crossed-out old price and a red `-N%` badge, as on extra.ge. */
+/**
+ * Current price, an optional crossed-out old price and a red `-N%` badge, as on extra.ge.
+ *
+ * Amounts are whole tetri (1 ₾ = 100 tetri), never `Double`: no rounding errors, and no `NaN`
+ * that could crash formatting. Convert API values to tetri when mapping DTOs.
+ */
 @Composable
 fun PriceText(
-    price: Double,
+    priceTetri: Long,
     modifier: Modifier = Modifier,
-    oldPrice: Double? = null,
+    oldPriceTetri: Long? = null,
 ) {
     Row(
         modifier = modifier,
@@ -30,18 +34,18 @@ fun PriceText(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            text = formatGel(price),
+            text = formatGel(priceTetri),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
         )
-        if (oldPrice != null && oldPrice > price) {
+        if (oldPriceTetri != null && oldPriceTetri > priceTetri && priceTetri >= 0) {
             Text(
-                text = formatGel(oldPrice),
+                text = formatGel(oldPriceTetri),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textDecoration = TextDecoration.LineThrough,
             )
-            DiscountBadge(percent = discountPercent(price, oldPrice))
+            DiscountBadge(percent = discountPercent(priceTetri, oldPriceTetri))
         }
     }
 }
@@ -59,19 +63,25 @@ fun DiscountBadge(percent: Int, modifier: Modifier = Modifier) {
     )
 }
 
-fun discountPercent(price: Double, oldPrice: Double): Int =
-    (((oldPrice - price) / oldPrice) * 100).roundToInt()
+/** Rounded to the nearest percent; 0 if [oldPriceTetri] is not a positive amount above [priceTetri]. */
+fun discountPercent(priceTetri: Long, oldPriceTetri: Long): Int {
+    if (oldPriceTetri <= 0 || priceTetri >= oldPriceTetri) return 0
+    val saved = oldPriceTetri - priceTetri
+    // Integer rounding: (saved * 100 + old / 2) / old, done in steps that cannot overflow for real prices.
+    return ((saved * 100 + oldPriceTetri / 2) / oldPriceTetri).toInt()
+}
 
-/** `1234.5` → `1234.50 ₾`. */
-fun formatGel(amount: Double): String {
-    val tetri = (amount * 100).roundToInt()
-    val lari = tetri / 100
-    val rest = (tetri % 100).toString().padStart(2, '0')
-    return "$lari.$rest ₾"
+/** `123450` → `1234.50 ₾`, `-5` → `-0.05 ₾`. */
+fun formatGel(amountTetri: Long): String {
+    val sign = if (amountTetri < 0) "-" else ""
+    // Long.MIN_VALUE has no positive counterpart, so work with the magnitude of each part separately.
+    val lari = (amountTetri / 100).let { if (it < 0) -it else it }
+    val tetri = (amountTetri % 100).let { if (it < 0) -it else it }
+    return "$sign$lari.${tetri.toString().padStart(2, '0')} ₾"
 }
 
 @Preview
 @Composable
 private fun PriceTextPreview() {
-    ExtraTheme { PriceText(price = 359.0, oldPrice = 499.0) }
+    ExtraTheme { PriceText(priceTetri = 35_900, oldPriceTetri = 49_900) }
 }

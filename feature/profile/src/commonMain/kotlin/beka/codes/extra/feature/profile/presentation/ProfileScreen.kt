@@ -1,6 +1,8 @@
 package beka.codes.extra.feature.profile.presentation
 
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -9,6 +11,7 @@ import beka.codes.extra.core.designsystem.component.DemoAction
 import beka.codes.extra.core.designsystem.component.PlaceholderScreen
 import beka.codes.extra.core.designsystem.resources.Res
 import beka.codes.extra.core.designsystem.resources.demo_logged_in
+import beka.codes.extra.core.designsystem.resources.error_generic
 import beka.codes.extra.core.designsystem.resources.login
 import beka.codes.extra.core.designsystem.resources.logout
 import beka.codes.extra.core.designsystem.resources.tab_profile
@@ -35,11 +38,20 @@ fun ProfileRoot(
 @Composable
 fun ProfileScreen(state: ProfileState, onIntent: (ProfileIntent) -> Unit) {
     PlaceholderScreen(title = stringResource(Res.string.tab_profile)) {
-        if (state.isLoggedIn) {
-            Text(stringResource(Res.string.demo_logged_in))
-            DemoAction(stringResource(Res.string.logout)) { onIntent(ProfileIntent.LogoutClicked) }
-        } else {
-            Button(onClick = { onIntent(ProfileIntent.LoginClicked) }) { Text(stringResource(Res.string.login)) }
+        when (state.isLoggedIn) {
+            null -> CircularProgressIndicator()
+            true -> {
+                Text(stringResource(Res.string.demo_logged_in))
+                if (state.isLoggingOut) {
+                    CircularProgressIndicator()
+                } else {
+                    DemoAction(stringResource(Res.string.logout)) { onIntent(ProfileIntent.LogoutClicked) }
+                }
+                if (state.hasError) {
+                    Text(stringResource(Res.string.error_generic), color = MaterialTheme.colorScheme.error)
+                }
+            }
+            false -> Button(onClick = { onIntent(ProfileIntent.LoginClicked) }) { Text(stringResource(Res.string.login)) }
         }
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import beka.codes.extra.core.designsystem.component.PlaceholderScreen
 import beka.codes.extra.core.designsystem.resources.Res
+import beka.codes.extra.core.designsystem.resources.error_generic
 import beka.codes.extra.core.designsystem.resources.otp_sent_to
 import beka.codes.extra.core.designsystem.resources.otp_title
 import beka.codes.extra.core.designsystem.resources.verify
@@ -50,6 +51,12 @@ internal fun OtpScreen(state: OtpState, onIntent: (OtpIntent) -> Unit) {
             onValueChange = { onIntent(OtpIntent.CodeChanged(it)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            isError = state.hasError,
+            supportingText = if (state.hasError) {
+                { Text(stringResource(Res.string.error_generic)) }
+            } else {
+                null
+            },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
         )
         Button(

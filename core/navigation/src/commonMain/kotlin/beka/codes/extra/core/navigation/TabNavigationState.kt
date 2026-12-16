@@ -35,8 +35,13 @@ class TabNavigationState(
         if (tab == currentTab) popToRoot(tab) else currentTab = tab
     }
 
+    /**
+     * Pushes [key] onto the current tab. A key equal to the current top is ignored: a double tap
+     * would otherwise open the same screen twice.
+     */
     fun navigate(key: NavKey) {
-        currentStack.add(key)
+        val stack = currentStack
+        if (stack.lastOrNull() != key) stack.add(key)
     }
 
     /** Returns false if there was nowhere to go back to, so the caller can let the system handle it. */

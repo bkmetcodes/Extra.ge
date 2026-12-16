@@ -11,10 +11,10 @@ import io.ktor.client.plugins.auth.providers.bearer
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
-import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.plugins.logging.SIMPLE
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.Url
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -31,6 +31,7 @@ class HttpClientFactory(
 ) {
     fun create(service: ExtraService): HttpClient = HttpClient(engine) {
         expectSuccess = false
+        val serviceHost = Url(service.baseUrl).host
 
         defaultRequest {
             url(service.baseUrl)
@@ -46,19 +47,25 @@ class HttpClientFactory(
         }
         install(Auth) {
             bearer {
+                // Ktor would otherwise keep the first tokens it loads for the client's lifetime, so requests
+                // after logout or an account switch would still carry the old token. DataStore keeps the
+                // preferences in memory, so reading them on each request is cheap.
+                cacheTokens = false
                 loadTokens {
                     sessionRepository.currentTokens()?.let { BearerTokens(it.accessToken, it.refreshToken) }
                 }
                 // TODO: call the auth service's refresh endpoint once it is documented.
                 refreshTokens { null }
-                // Send the token up front instead of waiting for a 401 challenge.
-                sendWithoutRequest { true }
+                // Send the token up front instead of waiting for a 401 challenge, but only to this service:
+                // an absolute URL to another host (a CDN, a payment page) must never receive it.
+                sendWithoutRequest { request -> request.url.host == serviceHost }
             }
         }
         if (appConfig.isDebug) {
             install(Logging) {
-                logger = Logger.SIMPLE
+                logger = platformLogger()
                 level = LogLevel.BODY
+                sanitizeHeader { header -> header == HttpHeaders.Authorization }
             }
         }
     }

@@ -6,7 +6,11 @@ import beka.codes.extra.core.mvi.UiState
 import beka.codes.extra.core.navigation.Route
 
 data class ProfileState(
-    val isLoggedIn: Boolean = false,
+    /** null while the session is being read, so a logged-in user doesn't see the login button flash. */
+    val isLoggedIn: Boolean? = null,
+    val isLoggingOut: Boolean = false,
+    /** The last logout failed. */
+    val hasError: Boolean = false,
 ) : UiState
 
 sealed interface ProfileIntent : UiIntent {

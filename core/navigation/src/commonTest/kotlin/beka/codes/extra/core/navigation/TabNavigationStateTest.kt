@@ -62,4 +62,21 @@ class TabNavigationStateTest {
         state.select(Tab.WISHLIST)
         assertEquals(listOf(Tab.HOME, Tab.WISHLIST), state.visibleTabs)
     }
+
+    @Test
+    fun pushingTheCurrentTopAgainIsIgnored() {
+        val state = state()
+        state.navigate(product)
+        state.navigate(product)
+        assertEquals(listOf<NavKey>(HomeRoute, product), state.currentStack)
+    }
+
+    @Test
+    fun theSameRouteCanReturnFurtherUpTheStack() {
+        val state = state()
+        state.navigate(product)
+        state.navigate(MerchantRoute("m"))
+        state.navigate(product)
+        assertEquals(listOf<NavKey>(HomeRoute, product, MerchantRoute("m"), product), state.currentStack)
+    }
 }

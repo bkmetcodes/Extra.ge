@@ -41,7 +41,9 @@ fun CheckoutFlow(
 
     CollectEffect(viewModel.effects) { effect ->
         when (effect) {
-            CheckoutEffect.ShowDeliveryMethods -> backStack.add(DeliveryMethodSheetRoute)
+            // A double tap must not stack two sheets with the same key.
+            CheckoutEffect.ShowDeliveryMethods ->
+                if (backStack.lastOrNull() != DeliveryMethodSheetRoute) backStack.add(DeliveryMethodSheetRoute)
             CheckoutEffect.HideDeliveryMethods -> if (backStack.lastOrNull() == DeliveryMethodSheetRoute) backStack.removeLastOrNull()
             is CheckoutEffect.Finish -> onFinished(effect.result)
         }

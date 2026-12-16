@@ -42,7 +42,11 @@ fun AuthFlow(onFinished: (AuthResult) -> Unit) {
         entryProvider = entryProvider {
             entry<LoginRoute> {
                 LoginRoot(
-                    onOpenOtp = { phone -> backStack.add(OtpRoute(phone)) },
+                    onOpenOtp = { phone ->
+                        // A double tap on "continue" must not push two OTP screens with the same key.
+                        val otp = OtpRoute(phone)
+                        if (backStack.lastOrNull() != otp) backStack.add(otp)
+                    },
                     onClose = { finish(AuthResult.Cancelled) },
                 )
             }

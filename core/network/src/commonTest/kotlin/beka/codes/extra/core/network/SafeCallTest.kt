@@ -11,10 +11,16 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
+import io.ktor.client.network.sockets.ConnectTimeoutException
+import io.ktor.utils.io.ByteChannel
+import io.ktor.utils.io.cancel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
+import kotlinx.io.IOException
 import kotlinx.serialization.Serializable
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class SafeCallTest {
 
@@ -51,5 +57,50 @@ class SafeCallTest {
     fun malformedBodyIsASerializationError() = runTest {
         val result = safeCall<Dto> { client(HttpStatusCode.OK, """{"id":"not-a-number"}""").get("x") }
         assertEquals(DataResult.Failure(DataError.Network.SERIALIZATION), result)
+    }
+
+    @Test
+    fun nonJsonSuccessBodyIsASerializationError() = runTest {
+        // e.g. a captive portal answering 200 with an HTML page.
+        val client = HttpClient(MockEngine) {
+            engine {
+                addHandler { respond("<html></html>", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "text/html")) }
+            }
+            install(ContentNegotiation) { json(defaultJson()) }
+        }
+        assertEquals(DataResult.Failure(DataError.Network.SERIALIZATION), safeCall<Dto> { client.get("x") })
+    }
+
+    @Test
+    fun connectionDroppedWhileReadingTheBodyIsANetworkError() = runTest {
+        val client = HttpClient(MockEngine) {
+            engine {
+                addHandler {
+                    val body = ByteChannel().apply { cancel(IOException("connection reset")) }
+                    respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+                }
+            }
+            install(ContentNegotiation) { json(defaultJson()) }
+        }
+        assertEquals(DataResult.Failure(DataError.Network.NO_INTERNET), safeCall<Dto> { client.get("x") })
+    }
+
+    @Test
+    fun requestExceptionsMapToTypedErrors() = runTest {
+        val cases = mapOf<Exception, DataError.Network>(
+            IOException("offline") to DataError.Network.NO_INTERNET,
+            ConnectTimeoutException("slow") to DataError.Network.REQUEST_TIMEOUT,
+            IllegalStateException("bug") to DataError.Network.UNKNOWN,
+        )
+        cases.forEach { (exception, expected) ->
+            val client = HttpClient(MockEngine) { engine { addHandler { throw exception } } }
+            assertEquals(DataResult.Failure(expected), safeCall<Dto> { client.get("x") }, "for $exception")
+        }
+    }
+
+    @Test
+    fun cancellationIsRethrown() = runTest {
+        val client = HttpClient(MockEngine) { engine { addHandler { throw CancellationException("left the screen") } } }
+        assertFailsWith<CancellationException> { safeCall<Dto> { client.get("x") } }
     }
 }

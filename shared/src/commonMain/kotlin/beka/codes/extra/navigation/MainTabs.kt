@@ -60,8 +60,9 @@ import org.koin.compose.koinInject
  * The bottom bar and one back stack per tab.
  *
  * Every tab's entries are decorated on every composition (not only the visible tab's), so saved
- * state and ViewModels survive tab switches. Content keys are prefixed with the tab, so the same
- * product open in two tabs gets two independent entries.
+ * state and ViewModels survive tab switches. Content keys carry the tab and the position in its
+ * stack, so they are unique: the same product open in two tabs, or twice in one tab
+ * (product → merchant → the same product), gets independent entries.
  */
 @Composable
 internal fun MainTabs(rootBackStack: MutableList<NavKey>) {
@@ -82,15 +83,18 @@ internal fun MainTabs(rootBackStack: MutableList<NavKey>) {
             resultEntries(navigator)
         }
     }
-    val decorators = listOf(
-        rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
-        rememberViewModelStoreNavEntryDecorator<NavKey>(),
-    )
+    val saveableStateDecorator = rememberSaveableStateHolderNavEntryDecorator<NavKey>()
+    val viewModelStoreDecorator = rememberViewModelStoreNavEntryDecorator<NavKey>()
+    val decorators = remember(saveableStateDecorator, viewModelStoreDecorator) {
+        listOf(saveableStateDecorator, viewModelStoreDecorator)
+    }
     val entriesByTab = Tab.entries.associateWith { tab ->
-        rememberDecoratedNavEntries(
-            entries = tabState.backStacks.getValue(tab).map { key -> provider(key).scopedTo(tab, key) },
-            entryDecorators = decorators,
-        )
+        // Reading the stack here subscribes to it; the entries are only rebuilt when this tab's stack changes.
+        val keys = tabState.backStacks.getValue(tab).toList()
+        val entries = remember(provider, keys) {
+            keys.mapIndexed { index, key -> provider(key).scopedTo(tab, index, key) }
+        }
+        rememberDecoratedNavEntries(entries = entries, entryDecorators = decorators)
     }
 
     Scaffold(
@@ -111,9 +115,13 @@ internal fun MainTabs(rootBackStack: MutableList<NavKey>) {
     }
 }
 
-private fun NavEntry<NavKey>.scopedTo(tab: Tab, key: NavKey): NavEntry<NavKey> {
+/**
+ * Navigation 3 needs content keys that are unique within the displayed entries. Stacks only grow and
+ * shrink at the top, so an entry keeps its index (and its key) for as long as it is on the stack.
+ */
+private fun NavEntry<NavKey>.scopedTo(tab: Tab, index: Int, key: NavKey): NavEntry<NavKey> {
     val entry = this
-    return NavEntry(key = key, contentKey = "${tab.name}:${entry.contentKey}", metadata = entry.metadata) {
+    return NavEntry(key = key, contentKey = "${tab.name}:$index:${entry.contentKey}", metadata = entry.metadata) {
         entry.Content()
     }
 }

@@ -1,18 +1,18 @@
 package beka.codes.extra.feature.wishlist.presentation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import beka.codes.extra.core.designsystem.component.DemoAction
 import beka.codes.extra.core.designsystem.component.GuestPrompt
 import beka.codes.extra.core.designsystem.component.PlaceholderScreen
-import beka.codes.extra.core.designsystem.resources.*
+import beka.codes.extra.core.designsystem.resources.Res
+import beka.codes.extra.core.designsystem.resources.demo_logged_in
+import beka.codes.extra.core.designsystem.resources.demo_open_product
+import beka.codes.extra.core.designsystem.resources.login_required_wishlist
+import beka.codes.extra.core.designsystem.resources.tab_wishlist
 import beka.codes.extra.core.mvi.CollectEffect
 import beka.codes.extra.core.navigation.Navigator
 import org.jetbrains.compose.resources.stringResource
@@ -34,9 +34,10 @@ fun WishlistRoot(
 
 @Composable
 fun WishlistScreen(state: WishlistState, onIntent: (WishlistIntent) -> Unit) {
-    PlaceholderScreen(title = stringResource(Res.string.tab_wishlist)) {
+    // The guest prompt and the spinner are centred, so only the logged-in content scrolls.
+    PlaceholderScreen(title = stringResource(Res.string.tab_wishlist), scrollable = state.isLoggedIn == true) {
         when (state.isLoggedIn) {
-            null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            null -> CircularProgressIndicator()
             false -> GuestPrompt(
                 message = stringResource(Res.string.login_required_wishlist),
                 onLoginClick = { onIntent(WishlistIntent.LoginClicked) },
