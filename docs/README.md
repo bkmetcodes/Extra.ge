@@ -16,9 +16,21 @@ This folder describes what the Extra.ge KMP app does, screen by screen, before i
 |---|---|---|
 | Home | [screens/HomeScreen.md](screens/HomeScreen.md) | Draft |
 
+### Theme
+
+Shared look and feel: fonts and text styles. Component docs refer to styles by name and link here instead of defining them.
+
+| Topic | Doc |
+|---|---|
+| Extra typography | [theme/ExtraTypography.md](theme/ExtraTypography.md) |
+
 ### Backend APIs
 
-Each microservice will get its own doc in `api/` once its endpoints are documented.
+Each microservice gets an index doc in `api/` (`api/<Service>Api.md`) with its base URL and a table of endpoints. Each endpoint gets its own doc in `api/<service>/`, named after the HTTP method and full path (for example `api/marketing/GET-api-banners-ribbon.md`). It covers the request the app sends (path and query parameters, headers and body, when there are any), what the endpoint returns, limited to the fields the app reads, and its failure handling: how the network layer deals with HTTP, network and JSON errors and with missing or empty data, without crashing.
+
+| Service | Doc | Endpoints documented |
+|---|---|---|
+| Marketing | [api/MarketingApi.md](api/MarketingApi.md) | Ribbon |
 
 ## Writing a screen doc
 
@@ -38,7 +50,7 @@ Each screen doc follows the same outline. Leave a section out if it doesn't appl
 | Term | Meaning |
 |---|---|
 | Section | One block of the Home feed. The backend decides which sections appear and in what order. |
-| Ribbon | A Home section that is shown first when the backend returns it. |
+| Ribbon | A full-width coloured strip of text, shown first on Home when the backend returns it. Comes from the Marketing API. |
 | Hero Banners | The main banner section on Home, shown after the Ribbon. |
 | Delivery Address Selector | The header control that shows and changes where the user's order will be delivered. |
 | Result | The screen that lists products for a search query. |

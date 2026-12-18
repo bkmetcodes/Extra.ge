@@ -35,7 +35,7 @@ The header holds two components: the Delivery Address Selector and the Search fi
 
 ### Ribbon
 
-The first item of the content, shown only when the backend returns it.
+The first item of the content, shown only when the backend returns it. If it is not shown, the rest of Home loads as normal. See the [Ribbon](../components/RibbonUIComponent.md) component doc for its data and composable, and the [endpoint doc](../api/marketing/GET-api-banners-ribbon.md#failure-handling) for failure handling.
 
 ### Hero Banners
 
@@ -82,7 +82,11 @@ The user enters a query in the Search field and is taken to the Result screen fo
 
 ## API calls
 
-TBD: the endpoints that return the Home sections, the recently viewed products and the delivery address, and the wishlist add and remove calls.
+| Endpoint | Service | Builds |
+|---|---|---|
+| [`GET /api/banners/ribbon`](../api/marketing/GET-api-banners-ribbon.md) | [Marketing](../api/MarketingApi.md) | [Ribbon](../components/RibbonUIComponent.md) |
+
+TBD: the endpoints that return the other Home sections, the recently viewed products and the delivery address, and the wishlist add and remove calls.
 
 ## Open questions
 
