@@ -58,7 +58,30 @@ After Hero Banners comes a list of sections built from the backend response. Eac
 
 The last section of the page. It shows the products the user has recently viewed. The list comes from the backend.
 
+## States
+
+### Loading
+
+When Home opens, all of its requests start at the same time. Each section appears when its own request finishes, so one slow or failed request doesn't hold up the others.
+
+- **Ribbon:** no skeleton. Nothing is drawn until its request returns a Ribbon. Then it appears at the top of the content and pushes the rest down.
+- **Other sections:** each shows a skeleton while it loads. Skeletons are described in each section's doc.
+
+### Pull to refresh
+
+Pulling down at the top of the content refreshes Home:
+
+- Every request that builds Home runs again.
+- The refresh indicator shows until all of them have finished.
+- The current content stays on screen while refreshing, and skeletons are not shown again. Each section is replaced when its own request finishes.
+- If the new Ribbon request returns no Ribbon (none configured, or the request failed), the Ribbon is removed.
+- Pulling again while the first load or a refresh is still running does nothing.
+
 ## User actions
+
+### Refresh
+
+Pulling down at the top of the content reloads Home (see [Pull to refresh](#pull-to-refresh)).
 
 ### Add or remove a product from the Wishlist
 
@@ -88,6 +111,23 @@ The user enters a query in the Search field and is taken to the Result screen fo
 
 TBD: the endpoints that return the other Home sections, the recently viewed products and the delivery address, and the wishlist add and remove calls.
 
+## State
+
+`HomeState` (see [MVI](../../CLAUDE.md#presentation)):
+
+| Field | Type | Meaning |
+|---|---|---|
+| `ribbon` | `RibbonUIData?` | The Ribbon. `null`: no Ribbon is shown. |
+| `isRefreshing` | `Boolean` | Whether the pull-to-refresh indicator is shown |
+
+`HomeIntent`:
+
+| Intent | Sent when |
+|---|---|
+| `Refresh` | The user pulls to refresh |
+
+Each section's doc adds its own fields.
+
 ## Open questions
 
 - **Header layout:** are the Delivery Address Selector and the Search field side by side or stacked? If stacked, which one is on top?
@@ -99,5 +139,5 @@ TBD: the endpoints that return the other Home sections, the recently viewed prod
 - **Delivery address:** what does changing the address open (a bottom sheet, a screen, a map)? What is shown to a guest or a user with no saved address? Does the address change the Home content?
 - **Wishlist for guests:** what happens when a guest taps the wishlist button?
 - **Recently viewed:** is the section hidden when the list is empty? Is it shown to guests?
-- **Loading and errors:** what is shown while the page loads, when a request fails, and does the page support pull to refresh?
+- **Errors:** what is shown when a section's request fails? Is there a full-screen error (for example when there is no internet)?
 - **Single or multiple requests:** is the whole page built from one response, or do some sections load separately?
