@@ -67,17 +67,3 @@ val semiBold14: TextStyle
     )
 ```
 
-All 220 getters follow this pattern exactly, so none of them is written differently from the others. A size outside 10–64 is added to this doc first, then to the code.
-
-All of the fonts and styles live in the `beka.codes.extra.theme` package in `commonMain`, and call sites import each style by name (`import beka.codes.extra.theme.semiBold14`).
-
-### Why named styles
-
-Text is always styled through one of these named styles, never by setting `fontSize`, `fontFamily` or `fontWeight` separately at the call site:
-
-- **One source of truth.** Changing a style, such as adding line height, changes it everywhere.
-- **Fixed fonts.** Call sites can only use the four weights of `ExtraFontFamily`, never another font or a weight that would be faked.
-- **Short call sites.** `style = semiBold14` instead of three arguments.
-- **Overrides stay possible.** A call site that needs something extra uses `copy`, for example `semiBold14.copy(textDecoration = TextDecoration.LineThrough)` for a crossed-out old price.
-
-`MaterialTheme.typography` is not used for these, because its 15 fixed slots (`bodyMedium` and so on) don't map to this many sizes.

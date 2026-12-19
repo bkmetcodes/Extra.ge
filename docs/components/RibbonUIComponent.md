@@ -2,20 +2,20 @@
 
 ## Overview
 
-A full-width coloured strip with one line of centred text, such as a short announcement.
+A full-width coloured strip of centred text, such as a short announcement.
 
-The Ribbon is display-only: it is not tappable.
+The Ribbon is display-only: it is not tappable. It has no loading state or skeleton: until there is text to show, nothing is drawn.
 
-**Used on:** [Home](../screens/HomeScreen.md#ribbon), as the first item of the content.
+**Used on:** [HomeScreen](../screens/HomeScreen.md#ribbon), as the first item of the content.
 
 ## Data
 
-From [`GET /api/banners/ribbon`](../api/marketing/GET-api-banners-ribbon.md):
+`RibbonUIData`, built from [`GET /api/banners/ribbon`](../api/marketing/GET-api-banners-ribbon.md):
 
-| Field | Use |
-|---|---|
-| `bannerDescription` | The text |
-| `ribbonColor` | The background colour |
+| Field | Type | From |
+|---|---|---|
+| `text` | `String` | `bannerDescription` |
+| `colorHex` | `String?` | `ribbonColor` |
 
 ## Composable
 
@@ -23,6 +23,7 @@ From [`GET /api/banners/ribbon`](../api/marketing/GET-api-banners-ribbon.md):
 
 - If `text` is null or blank, nothing is drawn.
 - `colorHex` is checked before it is parsed, so no parse exception can be thrown. A null, blank or malformed value falls back to the brand purple.
+- The text wraps onto as many lines as it needs. There is no `maxLines` and no ellipsis: the text's length is up to whoever configures the Ribbon on the server, and the app shows all of it.
 - `modifier` is applied only to the outer `Box`.
 
 ```kotlin
