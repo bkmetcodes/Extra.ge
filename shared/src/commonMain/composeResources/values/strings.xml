@@ -1,0 +1,12 @@
+<resources>
+    <string name="home">მთავარი</string>
+    <string name="wishlist">რჩეულები</string>
+    <string name="express">ექსპრესი</string>
+    <string name="basket">კალათა</string>
+    <string name="profile">პროფილი</string>
+
+    <plurals name="product_count">
+        <item quantity="one">%d პროდუქტი</item>
+        <item quantity="other">%d პროდუქტი</item>
+    </plurals>
+</resources>

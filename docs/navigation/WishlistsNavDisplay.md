@@ -6,4 +6,4 @@ An entry of the `MainNavDisplay`.
 
 | Entry | Description |
 |---|---|
-| WishlistsScreen | The start entry |
+| [WishlistsScreen](../screens/WishlistsScreen.md) | The start entry |
