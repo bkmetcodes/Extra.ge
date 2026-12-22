@@ -19,6 +19,8 @@ The presentation layer is built on the Model-View-Intent (MVI) architecture.
 |---|---|
 | Networking | [docs/api/Networking.md](docs/api/Networking.md) |
 | Back-end | [docs/api/Backend.md](docs/api/Backend.md) |
+| Wishlist repository | [docs/data/WishlistRepository.md](docs/data/WishlistRepository.md) |
+| Basket repository | [docs/data/BasketRepository.md](docs/data/BasketRepository.md) |
 
 ### Setup
 
@@ -33,3 +35,9 @@ The presentation layer is built on the Model-View-Intent (MVI) architecture.
 - Set up Ktor and OkHttp. See [Networking](docs/api/Networking.md).
 - Set up Koin. See [Dependency injection](docs/architecture/Koin.md).
 - Set up minification and shrinking on both platforms.
+- Document `LoaderUIComponent`. It must block taps on everything below it. See [Wishlists screen](docs/screens/WishlistsScreen.md#loader).
+- Document `ExtraSnackbarUIComponent`. It slides out from behind the top app bar. See [Wishlists screen](docs/screens/WishlistsScreen.md#states).
+- Document `ExtraAlertDialogUIComponent`, including a shared version for the network error. See [Wishlists screen](docs/screens/WishlistsScreen.md#states).
+- Document the shared `EmptyStateUIComponent`. It must centre its content inside a scrollable area. See [Wishlists empty state](docs/components/WishlistsEmptyStateUIComponent.md).
+- Document `ProductPricesUIComponent`. It shows the price, the discounted price and the discount percent. See [Wishlist product](docs/components/WishlistProductUIComponent.md).
+- Document `BasketCounterUIComponent`. It shows the quantity with minus and plus buttons. See [Wishlist product](docs/components/WishlistProductUIComponent.md).
