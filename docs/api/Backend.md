@@ -4,4 +4,5 @@ The back-end is made up of microservices. Each one has its own base URL, `https:
 
 | Service | Doc |
 |---|---|
+| Basket | [BasketApi.md](BasketApi.md) |
 | Marketing | [MarketingApi.md](MarketingApi.md) |
