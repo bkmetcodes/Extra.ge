@@ -113,16 +113,16 @@ TBD: the endpoints that return the other Home sections, the recently viewed prod
 
 ## State
 
-`HomeState` (see [MVI](../../CLAUDE.md#presentation)):
+`HomeScreenUiState`:
 
 | Field | Type | Meaning |
 |---|---|---|
 | `ribbon` | `RibbonUIData?` | The Ribbon. `null`: no Ribbon is shown. |
 | `isRefreshing` | `Boolean` | Whether the pull-to-refresh indicator is shown |
 
-`HomeIntent`:
+`HomeScreenUiAction`:
 
-| Intent | Sent when |
+| Action | Sent when |
 |---|---|
 | `Refresh` | The user pulls to refresh |
 
