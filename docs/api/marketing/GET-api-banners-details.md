@@ -23,9 +23,9 @@ No headers, no body, and no auth token: the endpoint is public.
     "bannerPlaceKind": 1,            // Int?
     "bannerPlaceName": "…",          // String?
     "bannerName": "Hero Banner",     // String?
-    "bannerPlaceType": 2,            // Int?: see Banner place types
+    "bannerPlaceType": 2,            // Int?: -1 or 1 to 4
     "ownerLink": "…",                // String?
-    "section": 1,                    // Int?: see Banner section types
+    "section": 1,                    // Int?: -1, 1, 7 or other
     "banners": [
       {
         "bannerId": 1,               // Int?
@@ -61,9 +61,9 @@ The fields of `data`:
 | `bannerPlaceKind` | `Int?` | TBD |
 | `bannerPlaceName` | `String?` | Name of the banner place |
 | `bannerName` | `String?` | Name of the banner place, as returned in production |
-| `bannerPlaceType` | `Int?` | [Banner place type](#banner-place-types) |
+| `bannerPlaceType` | `Int?` | [`BannerPlaceType`](../../data/BannerPlaceType.md) |
 | `ownerLink` | `String?` | TBD |
-| `section` | `Int?` | [Banner section type](#banner-section-types) |
+| `section` | `Int?` | [`BannerSectionType`](../../data/BannerSectionType.md) |
 | `banners` | `List<Banner?>?` | The [banners](#banner) of the place |
 
 ### Banner
@@ -91,28 +91,6 @@ The fields of each item in `banners`:
 - Banners are shown in the order they are returned.
 - The image is loaded from `urlWebp`, or from `url` when `urlWebp` is null or blank.
 
-### Banner place types
-
-`bannerPlaceType` becomes a `BannerPlaceType`:
-
-| Value | `BannerPlaceType` |
-|---|---|
-| `-1` | `None` |
-| `1` | `Web` |
-| `2` | `Mobile` |
-| `3` | `Ribbon` |
-| `4` | `Express` |
-
-### Banner section types
-
-`section` becomes a `BannerSectionType`:
-
-| Value | `BannerSectionType` |
-|---|---|
-| `-1` | `None` |
-| `1` | `Hero` |
-| `7` | `Horizontal` |
-
 ## Failure handling
 
 `MarketingApi.getBanners(bannerPlaceId)` returns `BannersResponseDto`, or `null` instead of throwing on an HTTP error, a network error, a timeout or malformed JSON.
@@ -124,7 +102,7 @@ The fields of each item in `banners`:
 | `banners` is null, missing or empty | No banners |
 | A banner is null, or both its `urlWebp` and `url` are null or blank | The banner is skipped |
 | `link` is null or blank | The banner is shown, but is not tappable |
-| `bannerPlaceType` or `section` is null or any other value | `None` |
+| `bannerPlaceType` or `section` is null or an unknown value | `NONE` |
 | Any other field is null or missing | Passed on as `null` |
 
 Each case above is covered by a unit test.
