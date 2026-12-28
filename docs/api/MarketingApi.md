@@ -14,3 +14,4 @@
 | GET | [`/api/staticpages/static-page-description`](marketing/GET-api-staticpages-static-page-description.md) | TBD | The HTML content of one static page |
 | GET | [`/api/staticpages/static-page-details-web`](marketing/GET-api-staticpages-static-page-details-web.md) | TBD | The name and HTML content of one static page |
 | GET | [`/api/popups`](marketing/GET-api-popups.md) | TBD | The active popups of one popup type |
+| POST | [`/api/googlesheets/appendrow`](marketing/POST-api-googlesheets-appendrow.md) | TBD | Sends a request to become a seller |
