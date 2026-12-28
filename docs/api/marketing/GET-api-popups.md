@@ -38,10 +38,10 @@ A JSON object, sent as `application/json; charset=utf-8`.
 | `data` | `List?` | The popups. Empty when none is active |
 | `id` | `Int?` | ID of the popup |
 | `type` | `Int?` | Popup type, as in the `type` query parameter |
-| `form` | `Int?` | Form of the popup. Its values are not known |
-| `url` | `String?` | URL of the popup content |
-| `link` | `String?` | Link opened when the popup is tapped |
-| `milliseconds` | `Long?` | A duration in milliseconds. Its meaning is not known |
+| `form` | `Int?` | TBD |
+| `url` | `String?` | TBD |
+| `link` | `String?` | TBD |
+| `milliseconds` | `Long?` | TBD |
 
 - On both environments, every `type` returned `{"data":[]}` at the time of writing. The item fields come from the old app's model, not from a live response.
 
@@ -63,10 +63,7 @@ A JSON object, sent as `application/json; charset=utf-8`.
 | The call returns `null` | No popup |
 | `data` is missing, `null` or empty | No popup |
 | An item is `null` | The item is skipped |
-| `url` is missing, `null` or blank | The item is skipped |
-| `type` is missing, `null` or not `1`, `2` or `3` | The item is skipped |
-| `link` is missing, `null` or blank | The popup opens nothing when tapped |
-| `milliseconds` is missing, `null` or negative | Treated as missing |
+| `id`, `type`, `form`, `url`, `link` or `milliseconds` is missing or `null` | TBD |
 | An unknown field | Ignored |
 
 A failed request is not retried and shows no error to the user.
