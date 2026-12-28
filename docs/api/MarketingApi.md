@@ -12,3 +12,4 @@
 | GET | [`/api/section/sections`](marketing/GET-api-section-sections.md) | [HomeScreen](../screens/HomeScreen.md#dynamic-sections) | The dynamic sections of Home |
 | GET | [`/api/staticpages/static-pages-and-groups`](marketing/GET-api-staticpages-static-pages-and-groups.md) | TBD | The help groups, each with its static pages |
 | GET | [`/api/staticpages/static-page-description`](marketing/GET-api-staticpages-static-page-description.md) | TBD | The HTML content of one static page |
+| GET | [`/api/staticpages/static-page-details-web`](marketing/GET-api-staticpages-static-page-details-web.md) | TBD | The name and HTML content of one static page |
