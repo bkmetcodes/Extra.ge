@@ -11,3 +11,4 @@
 | GET | [`/api/banners/bannerplaces`](marketing/GET-api-banners-bannerplaces.md) | TBD | All banner places, each with its banners |
 | GET | [`/api/section/sections`](marketing/GET-api-section-sections.md) | [HomeScreen](../screens/HomeScreen.md#dynamic-sections) | The dynamic sections of Home |
 | GET | [`/api/staticpages/static-pages-and-groups`](marketing/GET-api-staticpages-static-pages-and-groups.md) | TBD | The help groups, each with its static pages |
+| GET | [`/api/staticpages/static-page-description`](marketing/GET-api-staticpages-static-page-description.md) | TBD | The HTML content of one static page |
