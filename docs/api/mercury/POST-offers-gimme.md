@@ -19,7 +19,7 @@ Returns the details of the offers with the given IDs.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `ids` | `[Int]` | IDs of the offers, such as the ones `/search/ids` returns. TBD: `secondaryId` or another ID |
+| `ids` | `[Int]` | IDs of the offers, such as the ones [`/search/ids`](POST-search-ids.md) returns. TBD: `secondaryId` or another ID |
 | `pageSize` | `Int` | TBD: the most offers to return |
 
 ## Response
