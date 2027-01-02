@@ -1,6 +1,6 @@
 # Search request
 
-The JSON body of [`/search/ids`](POST-search-ids.md). Part of the [Mercury API](../MercuryApi.md).
+The JSON body of [`/search/ids`](POST-search-ids.md) and [`/search/filters`](POST-search-filters.md). Part of the [Mercury API](../MercuryApi.md).
 
 ```jsonc
 {
@@ -40,7 +40,7 @@ A field that is `null` is left out.
 | `setIds` | `[Int]?` | `null` | Only offers in these sets |
 | `isRequestFromSalePage` | `Boolean?` | `null` | Whether the search comes from the sale page |
 | `isSellerPageRequest` | `Boolean?` | `null` | Whether the search comes from a seller page |
-| `attributes` | `Map<String, [String]>` | `{}` | The selected attribute filters: the `code` of each attribute, mapped to its selected values |
+| `attributes` | `Map<String, [String]>` | `{}` | The selected attribute filters: the `code` of each [attribute](POST-search-filters.md#attribute), mapped to its selected values |
 | `appliedAttributeCode` | `String?` | `null` | TBD: the `code` of the attribute the user changed last |
 | `isOnSale` | `Boolean?` | `null` | Only offers on sale |
 | `isRequestFromCategoryPage` | `Boolean?` | `null` | Whether the search comes from a category page |
