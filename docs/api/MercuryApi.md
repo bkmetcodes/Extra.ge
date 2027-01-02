@@ -14,3 +14,4 @@ The service handles search, offers, categories, sellers and brands.
 | POST | [`/search/filters`](mercury/POST-search-filters.md) | TBD | The filters available for a search |
 | GET | [`/search/suggest`](mercury/GET-search-suggest.md) | TBD | Up to ten search suggestions |
 | GET | [`/categories/new/{identifier}`](mercury/GET-categories-new-identifier.md) | TBD | One category with its subcategories |
+| GET | [`/search/breadcrumbs`](mercury/GET-search-breadcrumbs.md) | TBD | The breadcrumbs of one category |
