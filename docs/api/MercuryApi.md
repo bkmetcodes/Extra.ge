@@ -17,3 +17,4 @@ The service handles search, offers, categories, sellers and brands.
 | GET | [`/search/breadcrumbs`](mercury/GET-search-breadcrumbs.md) | TBD | The breadcrumbs of one category |
 | GET | [`/search/search/history`](mercury/GET-search-search-history.md) | TBD | The user's search history |
 | DELETE | [`/search/search/history/{id}/delete`](mercury/DELETE-search-search-history-id-delete.md) | TBD | Removes one entry from the search history |
+| POST | [`/search/brands`](mercury/POST-search-brands.md) | TBD | The brands, filtered by name or search text |
