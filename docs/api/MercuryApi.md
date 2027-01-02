@@ -19,3 +19,4 @@ The service handles search, offers, categories, sellers and brands.
 | DELETE | [`/search/search/history/{id}/delete`](mercury/DELETE-search-search-history-id-delete.md) | TBD | Removes one entry from the search history |
 | POST | [`/search/brands`](mercury/POST-search-brands.md) | TBD | The brands, filtered by name or search text |
 | POST | [`/search/search/history/clear`](mercury/POST-search-search-history-clear.md) | TBD | Clears the search history |
+| POST | [`/search/sellers`](mercury/POST-search-sellers.md) | TBD | The sellers, filtered by name, category or search text |
